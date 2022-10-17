@@ -27,14 +27,14 @@ The codebase is structured according to bashly conventions and usage.
 - `risks` is the final generated CLI script.
 - `src/` contains all the code needed by bashly to generate our CLI script.
 
-In `src/`, the code is structured as the following:
+In [src/](https://github.com/wizardofhoms/risks/src), the code is structured as the following:
 - `<command_files>...` - All files corresponding to CLI commands. Note that they are named 
   after their CLI command position (eg. `risks hush format` command code is contained in `hush_format_command.sh`)
 - `lib/` - Contains the code used by CLI commands in `src/`, split into files depending on their role. 
 - `lib/validations/` - Contains all functions used to validate CLI args/flags when parsing command.
   after their CLI command position (eg. `risks hush format` command code is contained in `hush_format_command.sh`)
 
-In the `src/` directory, some files have a special role:
+Additionally (still in `src/`), some files have a special role:
 - `bashly.yml` is the root YAML declaration scanned by bashly. It comprises the list of required binaries,
   a list of other YAML files in which commands are declared, the version tag (generated in the `Makefile`),
   and some hidden commands.
