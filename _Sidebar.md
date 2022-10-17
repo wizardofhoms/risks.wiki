@@ -1,6 +1,6 @@
 
-### [Software used](./Software-Used)
 ### [Glossary](./Glossary)
+### [Software used](./Software-Used)
 ### [RISKS architecture in Qubes](./RISKS-Architecture-In-Qubes)
 ### [Components and Roles](./Components-And-Roles)
 ### [Simplified workflow](./Simplified-Workflow)
