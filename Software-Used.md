@@ -1,15 +1,4 @@
 
-# Table of Contents
-
-- [Table of Contents](#table-of-contents)
-    - [Luks](#luks)
-    - [Tomb](#tomb)
-    - [GPG](#gpg)
-    - [Pass](#pass)
-    - [Spectre](#spectre)
-
-R.I.S.K.S. relies on these software, all open source:
-
 | TOOL          | FEATURES                                                        |
 | ------------- | --------------------------------------------------------------- |
 | luks          | provides encrypted filesystem                                   |
@@ -17,6 +6,7 @@ R.I.S.K.S. relies on these software, all open source:
 | gpg           | *unequivocally identifies a user*, encrypts files and messages  |
 | pass          | common Linux script for managing credentials and password-files |
 | spectre       | manages multiple credentials using just one password            |
+| fscrypt       | Encrypts the identities' graveyard directories one step further |
 | gpg-split     | a technique used in Qubes Os to protect GPG                     |
 | steghide      | a technique for embedding secret text inside a digital picture  |
 | risks         | A single CLI to automate and simplify the workflow              |
@@ -99,3 +89,9 @@ and a **master password** as input and creates a unique password **which is stor
 stored in human memory. The algorithm is idempotent meaning that whenever it's fed with the same inputs it 
 returns the same password. A slight change in the input generates a different output. The output password 
 is then used for websites credentials or other purposes.
+
+## fscrypt
+
+[fscrypt](https://github.com/google/fscrypt) is a high-level filesystem encryption tool for Linux operating systems.
+It is used in `risks` to encrypt the entire graveyard directory of an identity, 
+so that none other than this identity can be able to read its contents.
