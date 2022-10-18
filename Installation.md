@@ -8,6 +8,10 @@
 - It is strongly advised to use a `debian-minimal` template for the vault: all installation instructions are
   adapted for this distribution.
 
+To follow the installation instructions and proceed fast and without problems, you need:
+- A `debian-minimal` TemplateVM, in which to install the vault dependencies.
+- A `whonix` AppVM with network access, in which to download and build some tools.
+
 ## TemplateVM Setup 
 
 ### Runtime dependencies
@@ -80,6 +84,12 @@ sudo make install PREFIX=/usr
 cd ..
 rm -fR Tomb-2.9
 sudo apt remove make
+```
+
+### GPG-split (optional)
+It is probable that you will need to use GPG keys outside of the vault. If yes, install GPG-split:
+```
+sudo apt install qubes-gpg-split
 ```
 
 ### Final setup steps

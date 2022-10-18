@@ -20,25 +20,25 @@ The following describes the steps needed to unlock an identity, fully ready to b
 6.  I connect the sdcard to _vault_
 7.  I insert the passphrase to decrypt the sdcard
 8.  I decrypt Joe's _identity-coffin_ using a script (`risks`) and no passphrase
-9.  I access any of Joe's _tomb-files_ using a script (`risks` + `mpw` master password)
-10. I access Joe's passwords using `pass` and eventually `mpw` (which requires a password)
+9.  I access any of Joe's _tomb-files_ using a script (`risks` + `spectre` master password)
+10. I open Joe's passwords tomb, and use them with `pass`.
 
 ## How much mnemonic effort is that?
 
 * one passphrase right after boot (step 2)
 * one password for the Qubes user (step 3)
 * one passphrase for the sdcard (step 7)
-* one master password (for all the identities) for `mpw` (step 9 and 10)
+* one master password (for all the identities) for `spectre` (step 9 and 10)
 
 => if I have 1 identities I need to remember:
 
 * 2 passphrases   (Qubes fs, sdcard)
-* 2 passwords     (Qubes user, mpw master password)
+* 2 passwords     (Qubes user, spectre master password)
 
 => if I have 2 identities I need to remember:
 
 * 2 passphrases   (Qubes fs, sdcard)
-* 2 passwords     (Qubes user, mpw master password)
+* 2 passwords     (Qubes user, spectre master password)
 
 In this case the number doesn't change when the number of identities changes.
 The annoying part is that it requires one more step when dealing with GPG authorization.
@@ -49,7 +49,7 @@ The annoying part is that it requires one more step when dealing with GPG author
 Now we come back on some of the steps described above, and increment them with some comments
 and explanations. The first 4 steps are omitted since they don't involve the `risks` tool.
 
-#### 6 - Attaching the SDCard to the vault
+### 6 - Attaching the SDCard to the vault
 
 There are 3 ways to attach the SDCard to the vault qube.
 - Use the devices GUI in the Qubes systray.
@@ -59,14 +59,14 @@ There are 3 ways to attach the SDCard to the vault qube.
 In the vault qube, when the hush device was formatted and prepared with `risks hush format /dev/<device>`,
 a UDEV rule has been added to the qubes' udev rules, which automatically maps the device to a "mapper" (`hush` by default).
 
-#### 7 - Inserting the SDCard passphrase
+### 7 - Inserting the SDCard passphrase
 
 Again, there are 2 ways to unlock and mount the SDcard in the vault:
 - Use the `risks hush mount` command in the vault qube, and insert the passphrase.
 - If the [risk](https://github.com/wizardofhoms/risk) dom0 CLI is installed, use `risk hush attach --mount`.
   This will attach the device, and then spwan a terminal in which to enter the passphrase.
 
-#### 8 - Opening the identity GPG keyring
+### 8 - Opening the identity GPG keyring
 
 This step is the first critical step in unlocking an identity. Many things happen:
 - The `risks` CLI computes a file encryption key for the identity, which is used to resolve 
@@ -87,7 +87,7 @@ it is not possible to do much with the keys at this point.
 > since the latter require GPG keys to authenticate and perform decryption, we would not be able
 > to unlock the GPG keyring this way.
 
-#### 9 - Accessing tomb-files
+### 9 - Accessing tomb-files
 
 With the GPG keyring mounted, we can now mount one or more _tomb-files_.
 This step involves a new tool, our `spectre` password manager, along with `tomb`.

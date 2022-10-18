@@ -3,7 +3,7 @@
 ### [Software used](./Software-Used)
 ### [RISKS architecture in Qubes](./RISKS-Architecture-In-Qubes)
 ### [Components and Roles](./Components-And-Roles)
-### [Simplified workflow](./Simplified-Workflow)
+### [Components workflow](./Components-Workflow)
 
 ### [Installation](./Installation)
 * [Notes](./Installation#Notes)
