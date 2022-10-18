@@ -84,14 +84,28 @@ Additionally `pass` has:
 
 [Spectre](https://spectre.app) is a single-password password-manager.
 
+#### Master-password based management
 The key feature of `spectre` is an algorithm which takes some parameters (the url of a website and the username) 
 and a **master password** as input and creates a unique password **which is stored nowhere**. The master password is 
 stored in human memory. The algorithm is idempotent meaning that whenever it's fed with the same inputs it 
 returns the same password. A slight change in the input generates a different output. The output password 
 is then used for websites credentials or other purposes.
 
+#### Use for obfuscating files and directories
+Note that all files in the hush device and in the `~/.graveyard` directory are obfuscated,
+that is, their names are replaced with a deterministically determined name with the `spectre` tool.
+
+This is so that, although this measure is still quite weak, an inactive identity will not leave
+traces in the vault, and the only way for an attacker to infer which identites are present in a
+vault would be to bruteforce names in the hope of matching one.
+
+> This security measure is quite weak, since one might legitimately assume that an attacker that
+> would manage to get access to your vault would also have an idea of which identities he is looking
+> for, and thus would have a list of names against which to test the obfuscated files.
+
 ## fscrypt
 
 [fscrypt](https://github.com/google/fscrypt) is a high-level filesystem encryption tool for Linux operating systems.
 It is used in `risks` to encrypt the entire graveyard directory of an identity, 
 so that none other than this identity can be able to read its contents.
+
