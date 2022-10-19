@@ -328,9 +328,12 @@ We can also delete the `Data` tomb we have created above, along with its backup 
 
 Note that this command can take some time, as the `wipe` program has to make several passes
 over the _tomb-file_, potentially twice if the backup is deleted also. Just wait for it to finish. 
-On a vault qube with 2 vCPUS, the command above takes approximately 
+On a vault qube with 2 vCPUS at maximum 1.8Gz, the command above takes 4 min 27 sec.
 ```
 user@vault [ PrimeWizard ] $ risks delete tomb Data --backup
+risks  .  Deleting tomb Data
+risks  .  Deleting tomb backup
+risks  .  Deleted tomb Data
 ```
 
 We can also delete the entire identity with the following command. This will consequently
