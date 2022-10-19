@@ -7,7 +7,7 @@
 * [Notes](./Installation#Notes)
 * [TemplateVM Setup](./Installation#TemplateVM-Setup)
 * [Vault AppVM Setup](./Installation#Vault-AppVM-Setup)
-### [Usage tutorial](./Usage-Tutorial.md)
+### [Usage tutorial](./Usage-Tutorial)
 ### [Additional workflows](./Additional-Workflows)
 ### [Command-line API](./Command-Line-API)
 ### [Development](./Development)

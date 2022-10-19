@@ -14,7 +14,7 @@ and other Usage sections, in order to get at least a first grasp of the concepts
 * [Components and Roles](./Components-And-Roles)
 * [Components workflow](./Components-Workflow)
 * [Installation](./Installation)
-* [Usage tutorial](./Usage-Tutorial.md)
+* [Usage tutorial](./Usage-Tutorial)
 * [Additional workflows](./Additional-Workflows)
 * [Command-line API](./Command-Line-API)
 * [Development](./Development)
