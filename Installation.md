@@ -110,9 +110,24 @@ The TemplateVM for the `vault` is now ready, and can be powered off.
 ### Installing risks
 
 Now that our vault VM has all the required dependencies, we can install the `risks` tools.
-Download the latest release (CLI and completions) and move it to the vault AppVM:
+The following commands download the CLI, its completions, the signature and the sha256sum,
+and verify that the sha256 and GPG signature are valid/correct.
 ```
-wget
+wget https://github.com/wizardofhoms/risks/releases/download/0.1.0/risks
+wget https://github.com/wizardofhoms/risks/releases/download/0.1.0/risks.gpg
+wget https://github.com/wizardofhoms/risks/releases/download/0.1.0/risks.sha
+wget https://github.com/wizardofhoms/risks/releases/download/0.1.0/_risks
+
+# Import wizardofhoms GPG key
+gpg --keyserver keys.openpgp.org --search wizardofhoms@proton.me
+gpg --verify risks.gpg
+sha256sum -c risks.sha
+```
+Alternatively, you can get the GPG keys here: https://keys.openpgp.org/search?q=wizardofhoms@proton.me
+
+Once done, move the files over to the vault VM:
+```
+qvm-copy risks _risks
 ```
 
 Copy the files to their respective places (adapt the directories of this example), and launch a new terminal to load changes:
