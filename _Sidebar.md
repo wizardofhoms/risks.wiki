@@ -13,5 +13,5 @@
 ### [Development](./Development)
 * [Installing bashly](./Development#Installing-bashly)
 * [Code base](./Development#Code-base)
-* [Development workflow](./Development#Development-workflow)
+* [Development workflow](./Development#development-workflow-adding-commands)
 

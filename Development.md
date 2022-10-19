@@ -1,6 +1,4 @@
 
-# Development
-
 In order to ease development and keep the (rather large) codebase structured, the [bashly CLI framework](https://bashly.dannyb.co) is used.
 
 ## Installing bashly
@@ -27,7 +25,7 @@ The codebase is structured according to bashly conventions and usage.
 - `risks` is the final generated CLI script.
 - `src/` contains all the code needed by bashly to generate our CLI script.
 
-In [src/](https://github.com/wizardofhoms/risks/src), the code is structured as the following:
+In [src/](https://github.com/wizardofhoms/risks/tree/master/src), the code is structured as the following:
 - `<command_files>...` - All files corresponding to CLI commands. Note that they are named 
   after their CLI command position (eg. `risks hush format` command code is contained in `hush_format_command.sh`)
 - `lib/` - Contains the code used by CLI commands in `src/`, split into files depending on their role. 
@@ -204,8 +202,28 @@ risks_hush_mount_command() {
 }
 ```
 
+## Useful library code
+
+There are a few files worth of interest for developers:
+- `src/initialize.sh` contains all the code that is evaluated before any command code is ran.
+  In it are defined the global variables (`GPGPASS`, `IDENTITY`, and many more). Some functions
+  are also ran in this file, to ensure a configuration file exists, load values from it,
+  check hush udev rules are correctly linked, etc.
+- `lib/logging.sh` contains all the code for logging output to the console, with `_message`,
+  `_verbose`, `_warning`, and `_failure` (which will exit the program when being called)
+- `lib/run.sh` contains a `_run` function taking an arbitrary number of arguments to be
+  evaluated, conveniently splitting and storing stdout and stderr output, and returning
+  the command's exit code. 
+  This function is very useful so as to mute most of the messages that you would not want
+  to be printed when another function/command is calling it.
+  This function goes in hand with `_catch`, which checks the exit code of the last command,
+  and will trigger `_failure` if non-nil, also printing the stored stderr buffer.
+- `src/lib/validations/` is a directory containing functions used as argument/flag validation
+  functions. See [this page](https://bashly.dannyb.co/advanced/validations/) to learn the naming and behavior conventions for these functions.
+ 
 ## Additional resources
 
 The Bashly documentation is very well made:
 - The [website documentation](https://bashly.dannyb.co) can be followed as a progressive tutorial.
 - Various examples for each functionality can be [found here](https://bashly.dannyb.co/examples/).
+
