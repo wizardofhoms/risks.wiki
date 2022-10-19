@@ -160,7 +160,7 @@ At this point we will pause a little, and show how the various files of this ide
 on the filesystem.
 
 We start with the hush device, which contains the _coffin-key_ file and _tomb-key_ files for our 
-tombs (6 right now: GPG, SSH, Pass, Signal, mgmt and Data). Here is what the `~/.hush/` directory looks like:
+tombs (5 right now: GPG, SSH, Pass, mgmt and Data). Here is what the `~/.hush/` directory looks like:
 ```
 user@vault [ PrimeWizard ] $ ls -l ~/.hush 
 total 28K
@@ -169,7 +169,6 @@ total 28K
 -rw------- 1 user user 971 Oct 19 00:22 midjizova
 -rw------- 1 user user 976 Oct 19 00:22 totmexahu
 -rw-r--r-- 1 user user  64 Oct 19 00:21 vedjoyixi
--rw------- 1 user user 976 Oct 19 00:22 wiwfudiso
 -rw------- 1 user user 976 Oct 19 00:22 yilruvoxi
 ```
 
