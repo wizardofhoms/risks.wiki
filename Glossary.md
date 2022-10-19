@@ -30,7 +30,6 @@ The words and concepts below will come up often in the documentation and usage o
 | pass                        | a password manager software. It stores credentials and secrets in GPG encrypted files.                              |
 | pass-file                   | a text file GPG encrypted containing (at least) relevant information related to credentials or passphrases.         |
 | spectre                     | a password generator based on a single master password, (its ancestor is `mpw`)                                     |
-| mpw-file                    | a text file GPG encrypted containing part of the inputs for `mpw`, a password generator. It contains no secrets.    |
 | coffin-file                 | a **secret-file** which contains GPG-files for a specific identity.                                                     |
 | tomb-file                   | a secret-file which contains any kind of secret.                                                                    |
 | graveyard                   | a directory where secret-file and tomb-file are laid.                                                                            |

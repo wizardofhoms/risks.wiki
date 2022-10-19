@@ -92,7 +92,7 @@ it is not possible to do much with the keys at this point.
 With the GPG keyring mounted, we can now mount one or more _tomb-files_.
 This step involves a new tool, our `spectre` password manager, along with `tomb`.
 The following steps are performed by the `risks` CLI:
-- The user is being asked to enter his master passphrase (which should be the same master passphrase for all identities).
+- The user is being asked to enter his **master passphrase** (which should be the same master passphrase for all identities).
   From this master passphrase and the identity name is then derived a per-identity GPG passphrase, which is then pasted 
   to the clipboard for a one-time use only. Once used, the clibpoard will be wiped.
 - The `risks` CLI resolves the _tomb-file_ name in the `~/.graveyard` directory, and the _tomb-key_
