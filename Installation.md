@@ -17,7 +17,7 @@ To follow the installation instructions and proceed fast and without problems, y
 ### Runtime dependencies
 First, install most packages through `apt` in the **TemplateVM**:
 ```
-sudo apt install zsh cryptsetup steghide dosfstools wipe xclip pass e2fsprogs qubes-gpg-split gnupg2 socat pinentry-curses ssh-askpass-gnome libnotify-bin sox haveged rng-tools make
+sudo apt install zsh cryptsetup steghide dosfstools wipe xclip pass e2fsprogs qubes-gpg-split gnupg2 socat pinentry-curses ssh-askpass-gnome libnotify-bin sox haveged rng-tools make file
 ```
 
 ### Building and installing fscrypt
@@ -93,11 +93,6 @@ sudo apt install qubes-gpg-split
 ```
 
 ### Final setup steps
-Enable filesystem encryption in the TemplateVM, needed by fscypt. Note that although the target directories will
-will not persist in the vault VM, the template holds the settings that we create with the following command:
-```
-sudo /sbin/tune2fs -O encrypt /dev/xvdb     # /dev/xvdb is the device storing the /rw filesystem
-```
 Initialize the fscrypt tool (which will create a conf in `/etc/fscrypt.conf` and a `/.fscrypt` directory). 
 Answer "N" to the fscrypt prompt, then shutdown the template:
 ```
@@ -131,7 +126,14 @@ sudo cp QubesIncoming/joe-dvq/_risks /usr/local/share/zsh/site-functions/_risks
 
 ### Final setup steps
 
-First, we disable history in the VM. ZSH, by default does not save any history. 
+Enable filesystem encryption in the /rw device, needed by fscypt, and setup
+fscrypt itself on the corresponding mount point (answer 'N' to the fscrypt prompt):
+```
+sudo /sbin/tune2fs -O encrypt /dev/xvdb     # /dev/xvdb is the device storing the /rw filesystem in Qubes
+sudo fscrypt setup /rw
+```
+
+We disable history in the VM. ZSH, by default does not save any history. 
 Ensure you don't have these settings in `.zshrc`. For `bash`, use the following commands:
 ```
 echo 'unset HISTFILE' >> .bashrc
