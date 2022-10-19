@@ -62,3 +62,150 @@ Since bashly offers some facilities for querying our command args and flags, we 
 
 
 ## Development workflow (adding commands)
+
+### Declaring the command interface with YAML
+We first use a YAML file to declare some commands. Here is the file declaring
+the `hush` command and its subcommands, arguments and flags, located in `src/`:
+
+```yaml
+# Hush partition commands #
+name: hush 
+help: 'Format or manage the hush partition mount points and read/write permissions'
+
+commands:
+  - name: mount
+    help: 'Mount the hush drive' 
+  - name: rw 
+    help: 'Set read-write permissions on the hush partition'
+  - name: ro 
+    help: 'Set read-only permissions on the hush partition'
+  - name: umount 
+    help: 'Unmount the hush drive'
+
+  - name: format 
+    help: 'Format a drive for storing identity secrets (GPG/coffin/age keys)'
+    args:
+      - name: device
+        required: true
+        help: "Device file of the sdcard drive (must be a whole drive without a partition number, eg. /dev/sda)"
+        validate: file_exists
+    flags:
+      - &verbose
+        long: --verbose
+        short: -v
+        help: "Show verbose logging"
+      - long: --size-percent
+        short: -P
+        arg: percent
+        default: "90"
+        required: false
+        help: "Size of encrypted partition, as a percentage of the entire drive"
+        conflicts: [ --size-absolute ]
+      - long: --size-absolute
+        short: -A
+        arg: size 
+        required: false
+        help: "Size of encrypted partition, in absolute terms, WITH unit (eg. 100G, 20M, etc)"
+        conflicts: [ --size-percent ]
+        validate: partition_size
+    examples:
+      - "hush format --size-absolute 200M /dev/xvdi   # The encrypted part will be 200M in size"
+      - "hush format --size-percent 70 /dev/xvdi      # The encrypted part takes 70% of the drive"
+```
+
+Then, we link this file by declaring it into the root `bashly.yml` file:
+```yaml
+
+name: risks 
+help: Identity creation and management tool
+version: 0.1.0
+
+commands:
+  # Drives/partitions
+- import: src/hush_commands.yml
+- import: src/backup_commands.yml
+  # Identity/stores management commands
+- import: src/create_commands.yml
+- import: src/open_command.yml
+...
+```
+
+We then generate the corresponding `sh` command files:
+```
+bashly generate
+```
+
+### Implementing the command
+We now have the following files in our directory:
+```
+src/
+    lib/                            # Library code, called by commands
+    bashly.yml                      # Root CLI YAML declaration
+    hush_commands.yml               # Hush commands interface declaration
+    hush_format_command.sh
+    hush_mount_command.sh
+    hush_ro_command.sh
+    hush_rw_command.sh
+    hush_umount_command.sh
+risks                               # The risks CLI generated with all .sh files
+```
+
+For example, the implementation of the `hush mount` command looks like:
+```bash
+if ! is_named_partition_mapper_present "${SDCARD_ENC_PART_MAPPER}" ; then
+    _failure "Device mapper /dev/${SDCARD_ENC_PART_MAPPER} not found.\n\
+        Be sure you have attached your hush partition.       "
+fi
+
+if is_hush_mounted ; then
+    _message "Sdcard already mounted"
+    play_sound
+    return 0
+fi
+
+if ! is_luks_mapper_present "${SDCARD_ENC_PART_MAPPER}" ; then
+    # decrypts the "hush partition": it will ask for passphrase
+    if ! sudo cryptsetup open --type luks "${SDCARD_ENC_PART}" "${SDCARD_ENC_PART_MAPPER}" ; then
+        _failure "The hush partition ${SDCARD_ENC_PART} can not be decrypted"
+    fi
+fi
+
+# creates the "hush partition" mount point if it doesn't exist
+if [ ! -d "${HUSH_DIR}" ]; then
+    mkdir -p "${HUSH_DIR}" &> /dev/null
+fi
+
+# mounts the "hush partition" in read-only mode by default
+if ! sudo mount -o ro "/dev/mapper/${SDCARD_ENC_PART_MAPPER}" "${HUSH_DIR}" ; then
+    _failure "/dev/mapper/${SDCARD_ENC_PART_MAPPER} can not be mounted on ${HUSH_DIR}"
+fi
+
+play_sound "plugged"
+
+echo
+_success "SDCARD has been mounted read-only. To give write permissions, use:"
+_success "risks hush rw"
+echo
+```
+
+Note that most functions called in this file are stored in the `src/lib` directory.
+
+### Generating the final CLI
+Then, we generate the CLI again with the command:
+```
+bashly generate
+```
+
+If you look into the `risks` binary, you will see that the code above is now
+encapsulated into the following function:
+```bash
+risks_hush_mount_command() {
+    # Code goes here
+}
+```
+
+## Additional resources
+
+The Bashly documentation is very well made:
+- The [website documentation](https://bashly.dannyb.co) can be followed as a progressive tutorial.
+- Various examples for each functionality can be [found here](https://bashly.dannyb.co/examples/).
