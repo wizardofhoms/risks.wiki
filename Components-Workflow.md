@@ -64,7 +64,7 @@ a UDEV rule has been added to the qubes' udev rules, which automatically maps th
 Again, there are 2 ways to unlock and mount the SDcard in the vault:
 - Use the `risks hush mount` command in the vault qube, and insert the passphrase.
 - If the [risk](https://github.com/wizardofhoms/risk) dom0 CLI is installed, use `risk hush attach --mount`.
-  This will attach the device, and then spwan a terminal in which to enter the passphrase.
+  This will attach the device, and then spawn a terminal in which to enter the passphrase.
 
 ### 8 - Opening the identity GPG keyring
 
@@ -92,8 +92,9 @@ it is not possible to do much with the keys at this point.
 With the GPG keyring mounted, we can now mount one or more _tomb-files_.
 This step involves a new tool, our `spectre` password manager, along with `tomb`.
 The following steps are performed by the `risks` CLI:
-- The user is being asked to enter his GPG passphrase, which is then pasted to the clipboard
-  for a one-time use only. Once used, the clibpoard will be wiped.
+- The user is being asked to enter his master passphrase (which should be the same master passphrase for all identities).
+  From this master passphrase and the identity name is then derived a per-identity GPG passphrase, which is then pasted 
+  to the clipboard for a one-time use only. Once used, the clibpoard will be wiped.
 - The `risks` CLI resolves the _tomb-file_ name in the `~/.graveyard` directory, and the _tomb-key_
   file in the hush device.
 - It then uses the `tomb` tool to try to unlock the _tomb-file_, asking GPG for the autorized GPG key.
