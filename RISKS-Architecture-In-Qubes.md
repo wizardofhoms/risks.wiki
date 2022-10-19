@@ -1,2 +1,0 @@
-
-# RISKS architecture in Qubes

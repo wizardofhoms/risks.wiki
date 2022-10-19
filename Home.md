@@ -11,12 +11,11 @@ and other Usage sections, in order to get at least a first grasp of the concepts
 
 * [Glossary](./Glossary)
 * [Software used](./Software-Used)
-* [RISKS architecture in Qubes](./RISKS-Architecture-In-Qubes)
 * [Components and Roles](./Components-And-Roles)
 * [Components workflow](./Components-Workflow)
 * [Installation](./Installation)
-* [Development](./Development)
-* [Full workflow example](./Full-Workflow-Example)
+* [Usage tutorial](./Usage-Tutorial.md)
 * [Additional workflows](./Additional-Workflows)
 * [Command-line API](./Command-Line-API)
+* [Development](./Development)
 

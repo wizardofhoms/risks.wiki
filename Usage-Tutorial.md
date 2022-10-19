@@ -127,8 +127,8 @@ coffin  .  Creating and testing GPG coffin container
    gpg  .  Identity 'PrimeWizard' is now ACTIVE
    ssh  .  Generating SSH keypair and multi-key ssh-agent script
   pass  .  Initializing password-store
-  mgmt  .  Generating management tomb
-signal  .  Generating Signal messenger tomb
+  mgmt  .  Creating management tomb
+signal  .  Creating Signal messenger tomb
 
  risks (*) Identity generation complete.
 ```
@@ -256,6 +256,26 @@ tomb  .  Closing tomb [korkayefe] mounted on /home/user/.tomb/Data
 tomb (*) Tomb [korkayefe] closed: your bones will rest in peace.
 ```
 
+## Using GPG
+
+In order to use our GPG keys we must often use the associated passphrase.
+Since all passphrases are managed with `spectre`, no passwords are ever saved on the system 
+(except password-store ones). So the GPG passphrase is generated from several parameters,
+of which the identity name and a master password, and in fact you don't even need to open
+the identity to produce its GPG passphrase, even though it is not useful in itself and alone.
+
+The following command gives the GPG passphrase:
+```
+user@vault [ PrimeWizard ] $ risks gpgpass
+risks  .  The passphrase has been saved in clipboard
+risks  .  Press CTRL+SHIFT+C to share the clipboard with another qube.
+risks  .  Local clipboard will be erased is 45 seconds
+```
+As well, if no identity is active, you can query the passphrase like this:
+```
+user@vault $ risks gpgpass PrimeWizard
+```
+
 ## Identity backup
 
 We now have an identity and some tombs to backup. We already formatted a backup device in the [first section](#backup-optional-recommended),
@@ -301,4 +321,22 @@ risks  .  Hush device is unmounted and closed
 1800404992 bytes (1.8 GB, 1.7 GiB) copied, 144.448 s, 12.5 MB/s
 risks  .  Done backing hush partition
 risks  .  Done backing current identity and hush device
+```
+
+## Deleting tombs and identities
+
+We can also delete the `Data` tomb we have created above, along with its backup equivalent.
+
+Note that this command can take some time, as the `wipe` program has to make several passes
+over the _tomb-file_, potentially twice if the backup is deleted also. Just wait for it to finish. 
+On a vault qube with 2 vCPUS, the command above takes approximately 
+```
+user@vault [ PrimeWizard ] $ risks delete tomb Data --backup
+```
+
+We can also delete the entire identity with the following command. This will consequently
+take a quite large amount of time, as there are many _tomb-files_ to delete, and potentially
+their backup equivalents.
+```
+user@vault [ PrimeWizard ] $ risks delete identity PrimeWizard --backup
 ```

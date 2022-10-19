@@ -1,21 +1,17 @@
 
 ### [Glossary](./Glossary)
 ### [Software used](./Software-Used)
-### [RISKS architecture in Qubes](./RISKS-Architecture-In-Qubes)
 ### [Components and Roles](./Components-And-Roles)
 ### [Components workflow](./Components-Workflow)
-
 ### [Installation](./Installation)
 * [Notes](./Installation#Notes)
 * [TemplateVM Setup](./Installation#TemplateVM-Setup)
 * [Vault AppVM Setup](./Installation#Vault-AppVM-Setup)
-
+### [Usage tutorial](./Usage-Tutorial.md)
+### [Additional workflows](./Additional-Workflows)
+### [Command-line API](./Command-Line-API)
 ### [Development](./Development)
 * [Installing bashly](./Development#Installing-bashly)
 * [Code base](./Development#Code-base)
 * [Development workflow](./Development#Development-workflow)
-
-### [Full workflow example](./Full-Workflow-Example)
-### [Additional workflows](./Additional-Workflows)
-### [Command-line API](./Command-Line-API)
 
