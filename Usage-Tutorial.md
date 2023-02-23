@@ -455,7 +455,16 @@ risks  .  Successfully generated new SSH keypair
 user@vault [ PrimeWizard ] $ ssh-add -l
 4096 SHA256:Gap7ZinEjb9RLZJuKMA6dz2IAITB4dkmujw8rJrvMhc primewizard@proton.me (RSA)
 256 SHA256:pacso8CICfKPrfCQWrfLtHic7cSmZsshpBKrPPAJjRk primewizard@proton.me (ED25519)
+
+user@vault [ PrimeWizard ] $ tree ~/.ssh
+.ssh/
+├── PrimeWizard-rsa-26900       # Our newly generated keys
+├── PrimeWizard-rsa-26900.pub   # on those lines
+├── id_ed25519
+├── id_ed25519.pub
+└── ssh-add                     # Multi-key loading script
 ```
+
 > As you see the name of the key files is half-randomly generated:
 > however the SSH tomb includes the multi-key ssh-add script, which
 > will automatically load this key in the keyring along with the others.
