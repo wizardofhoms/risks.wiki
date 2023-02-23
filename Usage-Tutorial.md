@@ -15,6 +15,7 @@
     - [Using master keys](#using-master-keys)
     - [Generating new subkeys](#generating-new-subkeys)
 
+This page requires the following things:
 - The vault AppVM configured according to the [installation instructions](./Installation)
 - A SDCard (or a USB device) to be used as a hush device.
 - (Optional) another USB device to be used as backup medium.
