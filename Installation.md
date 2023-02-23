@@ -17,7 +17,7 @@ To follow the installation instructions and proceed fast and without problems, y
 ### Runtime dependencies
 First, install most packages through `apt` in the **TemplateVM**:
 ```
-sudo apt install zsh cryptsetup steghide dosfstools wipe xclip pass e2fsprogs qubes-gpg-split gnupg2 socat pinentry-curses ssh-askpass-gnome libnotify-bin sox haveged rng-tools make file
+sudo apt install zsh cryptsetup steghide dosfstools wipe xclip pass e2fsprogs qubes-gpg-split gnupg2 socat pinentry-curses ssh-askpass-gnome libnotify-bin sox haveged rng-tools make file rig
 ```
 
 ### Building and installing fscrypt
@@ -120,7 +120,7 @@ wget https://github.com/wizardofhoms/risks/releases/download/0.1.0/_risks
 
 # Import wizardofhoms GPG key
 gpg --keyserver keys.openpgp.org --search wizardofhoms@proton.me
-gpg --verify risks.gpg
+gpg --verify risks.gpg risks
 sha256sum -c risks.sha
 ```
 Alternatively, you can get the GPG keys here: https://keys.openpgp.org/search?q=wizardofhoms@proton.me

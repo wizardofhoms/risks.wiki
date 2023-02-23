@@ -1,6 +1,19 @@
 
-This page shows a complete worflow using the `risks` CLI, akin to a "Getting started" tutorial.
-In order to follow this page, you need:
+# Table of Contents
+
+- [Table of Contents](#table-of-contents)
+    - [Preparing devices](#preparing-devices)
+        - [Hush](#hush)
+        - [Backup (optional, recommended)](#backup-optional-recommended)
+    - [Creating an identity](#creating-an-identity)
+    - [Creating new tombs](#creating-new-tombs)
+    - [What our filesystem looks like](#what-our-filesystem-looks-like)
+    - [Opening/closing tombs](#openingclosing-tombs)
+    - [Using GPG](#using-gpg)
+    - [Identity backup](#identity-backup)
+    - [Deleting tombs and identities](#deleting-tombs-and-identities)
+    - [Using master keys](#using-master-keys)
+    - [Generating new subkeys](#generating-new-subkeys)
 
 - The vault AppVM configured according to the [installation instructions](./Installation)
 - A SDCard (or a USB device) to be used as a hush device.
@@ -342,3 +355,108 @@ their backup equivalents.
 ```
 user@vault [ PrimeWizard ] $ risks delete identity PrimeWizard --backup
 ```
+
+## Using master keys
+
+Sometimes one needs to have direct access to the master GPG key, for things like
+renewing key expiry dates, generating new subkeys (shown in the next section), etc.
+risks offers a few simple commands to easily import/remove the master GPG private key
+to/from the backup medium.
+
+First, to import the key from the backup (requires access to backup pendrive):
+```
+user@vault [ PrimeWizard ] $ risks backup mount /dev/xvdj
+user@vault [ PrimeWizard ] $ risks private import PrimeWizard
+risks [W] /----------------------------------------/
+risks  >  Warning! HUSH is writable              
+risks  >  Do not unplug without umounting it !   
+risks  >  /----------------------------------------/ 
+risks  .  Importing GPG private key in keyring
+```
+
+Then, do whatever you have to do involving the private key 
+(here you can go to the next section, and come back after it).
+Finally, once deeds are done, remove the master private key:
+```
+user@vault [ PrimeWizard ] $ risks private remove
+risks [W] /----------------------------------------/
+risks  >  Warning! HUSH is writable              
+risks  >  Do not unplug without umounting it !   
+risks  >  /----------------------------------------/ 
+risks  .  Wiping private GPG key 2CFA2C17B7D5281E245EA0494AD3AA45EFDAEC40.key from keyring
+risks  .  HUSH is now mounted read-only
+risks  .  Removed private key from keyring
+```
+
+## Generating new subkeys
+
+The CLI also gives a command to add new GPG and/or SSH key/pairs.
+The set of allowed/completed key algorithms is relatively restrained,
+and other parameters will be left to gpg/ssh-keygen tools to set.
+
+Currently, our GPG keyring looks like this:
+```
+sec   ed25519/0xA8B254FEC73366AE 2022-10-18 [SC]
+      Key fingerprint = CB40 6A1D 1A3C CA60 9956  F2E3 A8B2 54FE C733 66AE
+      Keygrip = 2CFA2C17B7D5281E245EA0494AD3AA45EFDAEC40
+uid                   [ultimate] PrimeWizard <primewizard@proton.me>
+ssb   cv25519/0x2B736FBBFF56392A 2022-10-18 [E] [expires: 2023-10-19]
+      Key fingerprint = 0C01 6573 E7B7 AC47 7361  B70C 2B73 6FBB FF56 392A
+      Keygrip = B0B9FAE3D2F34F9193286275E5C8F26C3BEF2476
+ssb   ed25519/0x28B0BB56CC6F4B3D 2022-10-18 [S] [expires: 2023-10-19]
+      Key fingerprint = A87E 732E E70A 2B71 8DFC  A9CE 28B0 BB56 CC6F 4B3D
+      Keygrip = 0F7304E3323EBC6B8EB34F12E9367978DB8291BE
+ssb   ed25519/0x1EF0D14329DF74D7 2022-10-18 [A] [expires: 2023-10-19]
+      Key fingerprint = B943 B321 AE43 AB21 BFDD  6DCA 1EF0 D143 29DF 74D7
+      Keygrip = E0D6C257D768B7DD08023A8EB0AC1121D8A1F71B
+```
+
+We first generate a new pair of GPG subkeys, one for signing and the other
+for encryption, specifying the algorithm to use (defaults to ed25519).
+```
+user@vault [ PrimeWizard ] $ risks private add gpg --sign --algo dsa
+risks  .  Generating GPG subkey
+risks  .  Type: dsa
+risks  .  Signing: 1 | Encrypting: 
+risks [W] /----------------------------------------/
+risks  >  Warning! HUSH is writable              
+risks  >  Do not unplug without umounting it !   
+risks  >  /----------------------------------------/ 
+risks  .  Fingerprint: CB406A1D1A3CCA609956F2E3A8B254FEC73366AE
+risks  .  Generating signature subkey-pair
+risks  .  HUSH is now mounted read-only
+risks  .  Successfully generated GPG subkey(s)
+
+user@vault [ PrimeWizard ] $ risks private add gpg --encrypt
+... similar output ...
+```
+
+Two new subkeys have been added to the keyring:
+```
+... output above ...
+ssb   dsa2048/0xBA4E20AB8382119C 2023-02-23 [S] [expires: 2023-02-23]
+      Key fingerprint = FFB6 635B 72B7 3EF9 C635  5FBA BA4E 20AB 8382 119C
+      Keygrip = E041FC88C308A785711B114EC1BB62BAF82DFB2B
+ssb   cv25519/0x04FBF5191AB440F8 2023-02-23 [E]
+      Key fingerprint = F11B DFE3 BDB1 FA95 7AD5  4340 04FB F519 1AB4 40F8
+      Keygrip = 34B848F8057A8A6B0A86933E263C8FBC5760BAB1
+```
+> (Here we only give `gpg` as positional argument, as the 2nd argument, the expiry,
+> is optional: if not specified, the keys don't expire).
+> We could also only specify `--sign` or `--encr`, in which case only one key is generated.
+
+The equivalent command for generating a new SSH keypair.
+```
+user@vault [ PrimeWizard ] $ risks private add ssh --algo rsa
+risks  .  Generating SSH keypair
+risks  .  Type: rsa
+risks  .  Successfully generated new SSH keypair
+
+user@vault [ PrimeWizard ] $ ssh-add -l
+4096 SHA256:Gap7ZinEjb9RLZJuKMA6dz2IAITB4dkmujw8rJrvMhc primewizard@proton.me (RSA)
+256 SHA256:pacso8CICfKPrfCQWrfLtHic7cSmZsshpBKrPPAJjRk primewizard@proton.me (ED25519)
+```
+> As you see the name of the key files is half-randomly generated:
+> however the SSH tomb includes the multi-key ssh-add script, which
+> will automatically load this key in the keyring along with the others.
+

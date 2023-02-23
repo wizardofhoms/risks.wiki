@@ -43,7 +43,7 @@ The differences between an identity's _coffin-file_ and its _tomb-files_ are the
 
 There are good reasons why we don't store all data, including the GPG files, in tombs.
 This is going to be briefly explained below, however it is possible that it will still
-be unclear to some readers. To get a good grasp, check the [Simplified-Workflow](./Simplified-Workflow) page.
+be unclear to some readers. To get a good grasp, check the [Components-Workflow](./Components-Workflow) page.
 
 ### Coffin file
 In the _coffin-file_ I store just the GPG-files of the identity (Joe). 
@@ -53,9 +53,9 @@ The _coffin-file_ uses a binary key-file without passphrase (passphrase-less) st
 _hush-partition_. Opening a coffin-file requires no mnemonic effort and it's done with a passphrase-less 
 script (`risq`). When a _coffin-file_ is open, _vault_ is able to provide GPG functionality to any other qube.
 
-> Note1: Using passphrase-less _coffin-files_ means that who can open the _hush-partition_ can also 
-> access my _coffins_. This is indeed a weak point not so weak as it seems because GPG is also 
-> protected by its passphrase. This is why GPG passphrases must be strong and well done.
+> Note1: Using passphrase-less _coffin-files_ means that anyone who can open the _hush-partition_ can also 
+> access my _coffins_. This is indeed a weak point, but not so weak as it seems because GPG is also 
+> protected by its passphrase. This is why GPG passphrases must be strong and well devised.
 
 ### Tomb files
 In _tomb-files_ I usually store generic secret files and directories of files. Each one is protected by a 
@@ -77,7 +77,7 @@ while inside any other authorized _qube_ I can manage just _tomb-files_ with `ri
 
 ## Credentials and passphrases
 
-I manage the _pass-files_ for each identity with `pass`. In most of the cases I use `mpw` seamlessly within `pass`.
+I manage the _pass-files_ for each identity with `pass`.
 
 This grants R.I.S.K.S. credentials management to match these features:
 
