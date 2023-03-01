@@ -24,7 +24,7 @@ sudo apt install zsh cryptsetup steghide dosfstools wipe xclip pass e2fsprogs qu
 We then install `fscrypt`, a high-level encryption tool. For this tool to be built, we need to have a recent Go 
 toolchain, build the library with a glibc version available on Debian, so the following instructions should be 
 used in a disposable client Whonix VM, with network access. 
-It is import to perform all the following operations **in the same shell session/terminal**:
+It is important to perform all the following operations **in the same shell session/terminal**:
 ```
 # Install dependencies
 sudo apt install libpam0-dev
@@ -87,7 +87,7 @@ sudo apt remove make
 ```
 
 ### GPG-split (optional)
-It is probable that you will need to use GPG keys outside of the vault. If yes, install GPG-split:
+It is likely that you will need to use GPG keys outside of the vault. If yes, install GPG-split:
 ```
 sudo apt install qubes-gpg-split
 ```

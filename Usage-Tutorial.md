@@ -129,10 +129,12 @@ back the identity, as we will show backup commands in a later section.
 user@vault $ risks create identity PrimeWizard primewizard@proton.me "1 year"
  risks  .  Starting new identity generation process
  risks [W] Do not unplug hush and backup devices during the process
+ risks  .  Using PrimeWizard as identity name
+ risks  .  Using primewizard@proton.me as email
    gpg  .  Setting up RAMDisk and GPG backend
    gpg  .  Generating GPG keys
    gpg [W] GPG passphrase copied to clipboard with one-time use only
-   gpg  >  Copy it in the coming GPG prompt when creating builtin tombs
+   gpg  >  Paste it in the coming GPG prompt when creating builtin tombs
 coffin  .  Creating and setting encrypted identity directory
   hush  .  Mounting hush device with read-write permissions
   hush  .  Sdcard already mounted
@@ -153,6 +155,14 @@ signal  .  Creating Signal messenger tomb
 A few other things:
 - A `mgmt` tomb is created by default, to store various stuff that you might want to store for
   this identity. The `kv` command (managing a primary key-value store) stores its keys into it.
+
+You can also generate a burner identity: this will only generate the GPG keys and a password-store tomb.
+Various combinations are possible:
+```
+risks identity create BurningMan --burner           # Only generate GPG keys and passwor-store.
+risks identity create --burner                      # Randomly generate a name (note it !), with no mail address on GPG key.
+risks identity create --burner --mail proton.me     # Random name, and use <random_name@proton.me> as GPG key mail.
+```
 
 ## Creating new tombs
 
