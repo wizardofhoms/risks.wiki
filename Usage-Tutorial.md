@@ -126,7 +126,7 @@ The following command creates a new identity. We don't use the `--backup` flag t
 back the identity, as we will show backup commands in a later section.
 
 ```
-user@vault $ risks create identity PrimeWizard primewizard@proton.me "1 year"
+user@vault $ risks identity create PrimeWizard primewizard@proton.me "1 year"
  risks  .  Starting new identity generation process
  risks [W] Do not unplug hush and backup devices during the process
  risks  .  Using PrimeWizard as identity name
@@ -171,7 +171,7 @@ is mounted and available for use). Here we create a `Data` tomb, with size 20M. 
 don't use the `--verbose` flag which, if used, would show the full `tomb` command output.
 Note in the prompt below, the active identity.
 ```
-user@vault [ PrimeWizard ] $ risks create tomb Data 20
+user@vault [ PrimeWizard ] $ risks tomb create Data 20
 risks  .  Creating tomb Data with size 20M
 risks [W] GPG passphrase copied to clipboard with one-time use only
 risks  >  Copy it in the coming GPG prompt when creating the tomb.
@@ -216,7 +216,7 @@ are encrypted), since the identity is active, and thus its graveyard directory i
 
 Now, we close the identity, to check what the same graveyard looks like:
 ```
-user@vault [ PrimeWizard ] $ risks close identity 
+user@vault [ PrimeWizard ] $ risks identity close
 risks  .  Closing Signal tomb ...
 risks  .  Closing PASS tomb ...
 risks  .  Closing SSH tomb ...
@@ -245,14 +245,14 @@ It does the same thing when accessing an identity's backup directory, as we shal
 
 We first open the identity again, here only opening the GPG coffin, and no tombs:
 ```
-user@vault [ PrimeWizard ] $ risks open gpg PrimeWizard 
+user@vault [ PrimeWizard ] $ risks gpg open PrimeWizard 
 risks  .  Opening coffin and mounting GPG keyring
 risks  .  Identity 'PrimeWizard' is now ACTIVE
 ```
 
 Below is the output of the commands when opening the `Data` tomb:
 ```
-user@vault [ PrimeWizard ] $ risks open Data
+user@vault [ PrimeWizard ] $ risks tomb open Data
 risks [W] GPG passphrase copied to clipboard with one-time use only
 tomb  .  Commanded to open tomb /home/user/.graveyard/cazletobo/korkayefe.tomb
 tomb [W] File is not yet a tomb: /home/user/.graveyard/cazletobo/korkayefe.tomb
@@ -274,7 +274,7 @@ touch: cannot touch '/home/user/.hush/jisdugeda': Read-only file system
 
 And, closing it:
 ```
-user@vault [ PrimeWizard ] $ risks close Data
+user@vault [ PrimeWizard ] $ risks tomb close Data
 tomb  .  Closing tomb [korkayefe] mounted on /home/user/.tomb/Data
 tomb (*) Tomb [korkayefe] closed: your bones will rest in peace.
 ```
@@ -289,7 +289,7 @@ the identity to produce its GPG passphrase, even though it is not useful in itse
 
 The following command gives the GPG passphrase:
 ```
-user@vault [ PrimeWizard ] $ risks gpgpass
+user@vault [ PrimeWizard ] $ risks gpg pass 
 risks  .  The passphrase has been saved in clipboard
 risks  .  Press CTRL+SHIFT+C to share the clipboard with another qube.
 risks  .  Local clipboard will be erased is 45 seconds
@@ -354,7 +354,7 @@ Note that this command can take some time, as the `wipe` program has to make sev
 over the _tomb-file_, potentially twice if the backup is deleted also. Just wait for it to finish. 
 On a vault qube with 2 vCPUS at maximum 1.8Gz, the command above takes 4 min 27 sec.
 ```
-user@vault [ PrimeWizard ] $ risks delete tomb Data --backup
+user@vault [ PrimeWizard ] $ risks tomb delete Data --backup
 risks  .  Deleting tomb Data
 risks  .  Deleting tomb backup
 risks  .  Deleted tomb Data
@@ -364,7 +364,7 @@ We can also delete the entire identity with the following command. This will con
 take a quite large amount of time, as there are many _tomb-files_ to delete, and potentially
 their backup equivalents.
 ```
-user@vault [ PrimeWizard ] $ risks delete identity PrimeWizard --backup
+user@vault [ PrimeWizard ] $ risks identity identity PrimeWizard --backup
 ```
 
 ## Using master keys
@@ -377,7 +377,7 @@ to/from the backup medium.
 First, to import the key from the backup (requires access to backup pendrive):
 ```
 user@vault [ PrimeWizard ] $ risks backup mount /dev/xvdj
-user@vault [ PrimeWizard ] $ risks private import PrimeWizard
+user@vault [ PrimeWizard ] $ risks gpg import PrimeWizard
 risks [W] /----------------------------------------/
 risks  >  Warning! HUSH is writable              
 risks  >  Do not unplug without umounting it !   
@@ -389,7 +389,7 @@ Then, do whatever you have to do involving the private key
 (here you can go to the next section, and come back after it).
 Finally, once deeds are done, remove the master private key:
 ```
-user@vault [ PrimeWizard ] $ risks private remove
+user@vault [ PrimeWizard ] $ risks gpg remove
 risks [W] /----------------------------------------/
 risks  >  Warning! HUSH is writable              
 risks  >  Do not unplug without umounting it !   
@@ -425,7 +425,7 @@ ssb   ed25519/0x1EF0D14329DF74D7 2022-10-18 [A] [expires: 2023-10-19]
 We first generate a new pair of GPG subkeys, one for signing and the other
 for encryption, specifying the algorithm to use (defaults to ed25519).
 ```
-user@vault [ PrimeWizard ] $ risks private add gpg --sign --algo dsa
+user@vault [ PrimeWizard ] $ risks gpg generate dsa --sign 
 risks  .  Generating GPG subkey
 risks  .  Type: dsa
 risks  .  Signing: 1 | Encrypting: 
@@ -438,10 +438,9 @@ risks  .  Generating signature subkey-pair
 risks  .  HUSH is now mounted read-only
 risks  .  Successfully generated GPG subkey(s)
 
-user@vault [ PrimeWizard ] $ risks private add gpg --encrypt
+user@vault [ PrimeWizard ] $ risks gpg generate --encrypt
 ... similar output ...
 ```
-
 Two new subkeys have been added to the keyring:
 ```
 ... output above ...
@@ -458,7 +457,7 @@ ssb   cv25519/0x04FBF5191AB440F8 2023-02-23 [E]
 
 The equivalent command for generating a new SSH keypair.
 ```
-user@vault [ PrimeWizard ] $ risks private add ssh --algo rsa
+user@vault [ PrimeWizard ] $ risks ssh generate rsa
 risks  .  Generating SSH keypair
 risks  .  Type: rsa
 risks  .  Successfully generated new SSH keypair
