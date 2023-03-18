@@ -113,10 +113,10 @@ Now that our vault VM has all the required dependencies, we can install the `ris
 The following commands download the CLI, its completions, the signature and the sha256sum,
 and verify that the sha256 and GPG signature are valid/correct.
 ```
-wget https://github.com/wizardofhoms/risks/releases/download/0.1.0/risks
-wget https://github.com/wizardofhoms/risks/releases/download/0.1.0/risks.gpg
-wget https://github.com/wizardofhoms/risks/releases/download/0.1.0/risks.sha
-wget https://github.com/wizardofhoms/risks/releases/download/0.1.0/_risks
+wget https://github.com/wizardofhoms/risks/releases/download/0.2.2/risks
+wget https://github.com/wizardofhoms/risks/releases/download/0.2.2/risks.gpg
+wget https://github.com/wizardofhoms/risks/releases/download/0.2.2/risks.sha
+wget https://github.com/wizardofhoms/risks/releases/download/0.2.2/_risks
 
 # Import wizardofhoms GPG key
 gpg --keyserver keys.openpgp.org --search wizardofhoms@proton.me

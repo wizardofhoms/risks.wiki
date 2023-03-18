@@ -39,7 +39,7 @@ in their functioning, and in the tools they use to encrypt/lock/unlock/store dat
 
 The differences between an identity's _coffin-file_ and its _tomb-files_ are the following:
 * the management: _tomb-files_ are managed by [Tomb](https://www.dyne.org/software/tomb), a very comfortable wrapper for `cryptsetup`, while _coffin-file_ are managed by `cryptsetup`
-* the passphrase: _tomb-files_ require a key-file plus a mnemonic passphrase to be opened. _Coffin-files_ need just a key-file on the hush device.
+* the passphrase: _tomb-files_ require a key-file plus a mnemonic passphrase to be opened. _Coffin-files_ need just a _key-file_ on the hush device.
 
 There are good reasons why we don't store all data, including the GPG files, in tombs.
 This is going to be briefly explained below, however it is possible that it will still

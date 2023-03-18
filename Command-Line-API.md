@@ -43,7 +43,7 @@
 ```
 
 ## Config
-`risks config` - Manage the risk global configuration
+`risks config` - Manage the risks global configuration
 ```
   set     Set a configuration variable to a value
   get     Print the value of a configuration variable
