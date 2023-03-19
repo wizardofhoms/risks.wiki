@@ -1,6 +1,6 @@
 
 
-The `risks` CLI offers other commands not explained in the [usage tutorial](./Usage-Tutorial)].
+The `risks` CLI offers other commands not explained in the [usage tutorial](./Usage-Tutorial).
 This page gathers them along with explanations. 
 
 Most of the commands below should be seldom used, since the CLI uses sane 

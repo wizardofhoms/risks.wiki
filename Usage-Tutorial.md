@@ -364,7 +364,7 @@ We can also delete the entire identity with the following command. This will con
 take a quite large amount of time, as there are many _tomb-files_ to delete, and potentially
 their backup equivalents.
 ```
-user@vault [ PrimeWizard ] $ risks identity identity PrimeWizard --backup
+user@vault [ PrimeWizard ] $ risks identity delete PrimeWizard --backup
 ```
 
 ## Using master keys
