@@ -1,19 +1,5 @@
 
-# Table of Contents
-
-- [Table of Contents](#table-of-contents)
-    - [Preparing devices](#preparing-devices)
-        - [Hush](#hush)
-        - [Backup (optional, recommended)](#backup-optional-recommended)
-    - [Creating an identity](#creating-an-identity)
-    - [Creating new tombs](#creating-new-tombs)
-    - [What our filesystem looks like](#what-our-filesystem-looks-like)
-    - [Opening/closing tombs](#openingclosing-tombs)
-    - [Using GPG](#using-gpg)
-    - [Identity backup](#identity-backup)
-    - [Deleting tombs and identities](#deleting-tombs-and-identities)
-    - [Using master keys](#using-master-keys)
-    - [Generating new subkeys](#generating-new-subkeys)
+## Summary
 
 This page requires the following things:
 - The vault AppVM configured according to the [installation instructions](./Installation)
@@ -24,6 +10,20 @@ Note that all commands below do not make use of the `--verbose/-v` command flag,
 some commands, it would produce too much output. This flag can be used the first time you
 use a command, if you are interested in all the steps that are taken (the code makes an 
 extensive use of verbose logging), but for most practical purposes you won't need it.
+
+- [Preparing devices](#preparing-devices)
+    - [Hush](#hush)
+    - [Backup (optional, recommended)](#backup-optional-recommended)
+- [Creating an identity](#creating-an-identity)
+- [Creating new tombs](#creating-new-tombs)
+- [What our filesystem looks like](#what-our-filesystem-looks-like)
+- [Opening/closing tombs](#openingclosing-tombs)
+- [Using GPG](#using-gpg)
+- [Identity backup](#identity-backup)
+- [Deleting tombs and identities](#deleting-tombs-and-identities)
+- [Using master keys](#using-master-keys)
+- [Generating new subkeys](#generating-new-subkeys)
+
 
 ## Preparing devices
 

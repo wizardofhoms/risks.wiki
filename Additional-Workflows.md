@@ -31,12 +31,6 @@ risks resolve tomb SSH              # Filename of the SSH tomb in graveyard/<ide
 risks resolve key SSH               # Filename of the SSH tomb key in ~/.hush/
 ```
 
-## Loading data to other VMs
-
-
-## Saving data from other VMs
-
-
 ## Key-value store
 
 The `risks` CLI has a `kv` command and subcommands to manage a basic file-based key-value store. 
@@ -54,3 +48,11 @@ risks kv list
 risks kv unset MY_KEY
 risks kv clean
 ```
+
+## Loading data to other VMs
+
+Documentation to write.
+
+## Saving data from other VMs
+
+Documentation to write.
